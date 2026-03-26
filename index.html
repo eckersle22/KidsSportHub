@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Sports Hub">
+<meta name="theme-color" content="#16a34a" id="themeColor">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2316a34a'/><text y='.9em' font-size='80' x='10'>⚽</text></svg>">
+<title>Sports Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── LIGHT THEME (default) ── */
+:root {
+  --bg:#f0f4f8;--card:#fff;--border:#e2e8f0;--surface:#f8fafc;
+  --green:#16a34a;--green-light:#dcfce7;--green-mid:#bbf7d0;
+  --amber:#d97706;--amber-light:#fef3c7;
+  --sky:#0284c7;--sky-light:#e0f2fe;
+  --coral:#dc2626;--coral-light:#fee2e2;
+  --purple:#7c3aed;--purple-light:#ede9fe;
+  --text:#1e293b;--text-mid:#475569;--muted:#94a3b8;
+  --white:#fff;
+  --r:14px;--hf:'Bebas Neue',sans-serif;--bf:'DM Sans',sans-serif;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+  --nav-bg:rgba(255,255,255,.97);
+  --overlay:rgba(0,0,0,.4);
+}
+/* ── DARK THEME ── */
+body.dark {
+  --bg:#0f172a;--card:#1e293b;--border:#334155;--surface:#162032;
+  --green:#22c55e;--green-light:rgba(34,197,94,.15);--green-mid:rgba(34,197,94,.25);
+  --amber:#fbbf24;--amber-light:rgba(251,191,36,.15);
+  --sky:#38bdf8;--sky-light:rgba(56,189,248,.15);
+  --coral:#f87171;--coral-light:rgba(248,113,113,.15);
+  --purple:#a78bfa;--purple-light:rgba(167,139,250,.15);
+  --text:#f1f5f9;--text-mid:#94a3b8;--muted:#64748b;
+  --white:#1e293b;--surface:#0f172a;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.2);
+  --shadow-md:0 4px 6px rgba(0,0,0,.3),0 2px 4px rgba(0,0,0,.2);
+  --nav-bg:rgba(15,23,42,.97);
+  --overlay:rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--bf);min-height:100dvh;overflow-x:hidden;transition:background .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(22,163,74,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(22,163,74,.03) 1px,transparent 1px);background-size:56px 56px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 14px 100px}
+
+/* HEADER */
+.hdr{padding:20px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hdr-left h1{font-family:var(--hf);font-size:34px;letter-spacing:3px;line-height:1;color:var(--text)}
+.hdr-left h1 em{color:var(--green);font-style:normal}
+.hdr-left p{font-size:9px;letter-spacing:1.5px;color:var(--muted);margin-top:1px;text-transform:uppercase}
+.hdr-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.date-chip{background:var(--green);color:#fff;font-family:var(--hf);font-size:11px;letter-spacing:1px;padding:6px 10px;border-radius:16px;text-align:center;line-height:1.4}
+.icon-btn{background:var(--card);border:1px solid var(--border);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;box-shadow:var(--shadow);transition:all .2s;flex-shrink:0}
+.icon-btn:hover{border-color:var(--green)}
+
+/* KID TABS */
+.kid-tabs{display:flex;gap:0;margin-bottom:14px;background:var(--card);border:1px solid var(--border);border-radius:50px;padding:3px;box-shadow:var(--shadow)}
+.ktab{flex:1;text-align:center;padding:8px 0;border-radius:50px;cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);transition:all .2s;border:none;background:none;font-family:var(--bf)}
+.ktab.active{background:var(--green);color:#fff;box-shadow:var(--shadow)}
+
+/* VIEW TOGGLE */
+.view-toggle{display:flex;gap:6px;margin-bottom:12px;align-items:center}
+.vtbtn{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;font-family:var(--bf);transition:all .2s;letter-spacing:.5px}
+.vtbtn.active{background:var(--green);border-color:var(--green);color:#fff}
+.view-toggle .spacer{flex:1}
+
+/* TEAM FILTER PILLS */
+.team-filters{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.team-filters::-webkit-scrollbar{display:none}
+.tfpill{flex-shrink:0;display:flex;align-items:center;gap:5px;background:var(--card);border:1.5px solid var(--border);border-radius:50px;padding:6px 12px;cursor:pointer;font-size:11px;font-weight:600;color:var(--muted);transition:all .2s;font-family:var(--bf);box-shadow:var(--shadow)}
+.tfpill .tfdot{width:7px;height:7px;border-radius:50%}
+.tfpill.active{color:#fff}
+
+/* WEEK STRIP */
+.wstrip{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.wstrip::-webkit-scrollbar{display:none}
+.dcell{flex-shrink:0;width:44px;display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:7px 0;cursor:pointer;transition:all .2s;box-shadow:var(--shadow)}
+.dcell .dn{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.dcell .dd{font-family:var(--hf);font-size:20px;line-height:1;color:var(--text)}
+.dcell .dots{display:flex;gap:2px;height:6px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:32px}
+.dcell .dot{width:5px;height:5px;border-radius:50%}
+.dcell.today{border-color:var(--green);border-width:2px}
+.dcell.today .dd{color:var(--green)}
+.dcell.sel{background:var(--green);border-color:var(--green)}
+.dcell.sel .dd,.dcell.sel .dn{color:#fff}
+.dcell.hasclash{border-color:var(--coral);border-width:2px}
+
+/* MONTH CALENDAR */
+.month-cal{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.mcal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mcal-nav button{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:16px;color:var(--text);font-family:var(--bf)}
+.mcal-title{font-family:var(--hf);font-size:18px;letter-spacing:1px;color:var(--text)}
+.mcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.mcal-dh{text-align:center;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--muted);padding:4px 0;text-transform:uppercase}
+.mcal-day{min-height:44px;border-radius:8px;padding:3px;cursor:pointer;position:relative;transition:all .2s;border:1.5px solid transparent}
+.mcal-day:hover{background:var(--green-light)}
+.mcal-day.empty{cursor:default}
+.mcal-day.today{border-color:var(--green)}
+.mcal-day.sel{background:var(--green-light);border-color:var(--green)}
+.mcal-day.hasclash{border-color:var(--coral)}
+.mcal-dn{font-size:11px;font-weight:600;color:var(--text-mid);line-height:1}
+.mcal-day.today .mcal-dn{color:var(--green);font-weight:700}
+.mcal-day.other .mcal-dn{color:var(--muted)}
+.mcal-dots{display:flex;flex-wrap:wrap;gap:2px;margin-top:2px}
+.mcal-dots .dot{width:5px;height:5px;border-radius:50%}
+
+/* CONFLICT BANNER */
+.conflict-banner{background:var(--coral-light);border:1.5px solid var(--coral);border-radius:var(--r);padding:13px 15px;margin-bottom:12px}
+.cb-title{font-family:var(--hf);font-size:17px;letter-spacing:1px;color:var(--coral);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.cb-events{display:flex;flex-direction:column;gap:7px}
+.cb-event{background:var(--card);border-radius:10px;padding:9px 11px;opacity:.9}
+.cb-event-top{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.cb-team-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.cb-event-name{font-size:12px;font-weight:700;color:var(--text)}
+.cb-event-detail{font-size:11px;color:var(--text-mid)}
+.cb-meta{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.cb-chip{font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:.3px}
+.feasible{background:var(--green-light);color:var(--green)}
+.cb-verdict{margin-top:9px;font-size:12px;font-weight:600;padding:7px 11px;border-radius:10px;background:var(--card);color:var(--text)}
+
+/* FATIGUE BANNER */
+.fatigue-banner{background:var(--amber-light);border:1.5px solid var(--amber);border-radius:var(--r);padding:11px 14px;margin-bottom:12px;font-size:12px;color:var(--text);display:flex;align-items:flex-start;gap:8px}
+.fatigue-banner .fi{font-size:18px;flex-shrink:0}
+
+/* HERO CARD */
+.hero{background:linear-gradient(140deg,#166534,#15803d);color:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:var(--shadow-md)}
+.hero::after{content:'';position:absolute;right:-40px;top:-40px;width:130px;height:130px;border:2px solid rgba(255,255,255,.08);border-radius:50%}
+.hlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:3px;font-weight:600}
+.htitle{font-family:var(--hf);font-size:24px;letter-spacing:1px;margin-bottom:2px;color:#fff}
+.hsub{font-size:11px;color:rgba(255,255,255,.7);margin-bottom:10px}
+.htags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.15);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:500;color:#fff}
+.ta{background:rgba(251,191,36,.3);color:#fef3c7}.ts{background:rgba(125,211,252,.2)}.tm{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+
+/* LEAVE CARD */
+.leave-card{background:var(--card);border:2px solid var(--green);border-radius:var(--r);padding:13px 15px;margin-bottom:12px;box-shadow:var(--shadow-md)}
+.leave-card.urgent{background:var(--coral-light);border-color:var(--coral);animation:pulse 1.5s infinite}
+.leave-card.no-venue{border-color:var(--border);border-width:1px}
+@keyframes pulse{0%,100%{border-color:var(--coral)}50%{border-color:#ef4444;box-shadow:0 0 0 4px rgba(220,38,38,.12)}}
+.leave-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.leave-icon{font-size:24px;line-height:1}
+.leave-label{font-family:var(--hf);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.leave-time-big{font-family:var(--hf);font-size:48px;line-height:1;color:var(--green);letter-spacing:2px}
+.leave-time-big.urgent{color:var(--coral)}
+.leave-row{display:flex;align-items:flex-end;justify-content:space-between}
+.leave-detail .drive{font-family:var(--hf);font-size:20px;color:var(--text)}
+.leave-detail .drive-lbl{font-size:9px;color:var(--muted);letter-spacing:1px;text-align:right}
+.leave-maps{display:inline-flex;align-items:center;gap:5px;margin-top:9px;background:var(--green);color:#fff;border:none;border-radius:20px;padding:7px 15px;font-size:11px;font-weight:700;text-decoration:none;transition:background .2s;font-family:var(--bf)}
+.leave-maps:hover{background:#15803d}
+.leave-maps.urgent{background:var(--coral)}
+.leave-note{font-size:9px;color:var(--muted);margin-top:4px}
+.spin{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* BUFFER ROW */
+.buffer-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.buffer-label{font-size:11px;font-weight:600;color:var(--text)}
+.buffer-label span{color:var(--muted);font-size:9px;display:block;margin-top:1px}
+.buffer-btns{display:flex;gap:4px}
+.bbtn{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:4px 9px;font-size:10px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;font-family:var(--bf)}
+.bbtn.active{background:var(--amber);border-color:var(--amber);color:#fff}
+
+/* SECTION LABEL */
+.slbl{font-family:var(--hf);font-size:15px;letter-spacing:1.5px;color:var(--green);margin:14px 0 8px;display:flex;align-items:center;gap:8px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* EVENT ROW */
+.erow{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:11px 12px;margin-bottom:6px;display:flex;align-items:flex-start;gap:10px;transition:all .2s;animation:up .3s ease both;position:relative;box-shadow:var(--shadow)}
+.erow:nth-child(2){animation-delay:.04s}.erow:nth-child(3){animation-delay:.08s}.erow:nth-child(4){animation-delay:.12s}
+.erow:active{transform:scale(.98)}
+.erow:hover{border-color:var(--green);box-shadow:var(--shadow-md)}
+.erow.has-conflict{border-color:var(--coral);background:var(--coral-light)}
+.erow.past{opacity:.55}
+.clash-dot{position:absolute;top:7px;right:7px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+.ebox{min-width:42px;text-align:center;background:var(--green-light);border-radius:10px;padding:5px 2px;flex-shrink:0}
+.ebox .d{font-family:var(--hf);font-size:20px;line-height:1;color:var(--green)}
+.ebox .m{font-size:8px;text-transform:uppercase;letter-spacing:1px;color:var(--green)}
+.ebox.past-box{background:var(--surface)}
+.ebox.past-box .d,.ebox.past-box .m{color:var(--muted)}
+.ebody{flex:1;min-width:0}
+.ename{font-size:13px;font-weight:700;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.eteam{font-size:9px;font-weight:700;letter-spacing:.5px;margin-bottom:2px}
+.edetail{font-size:11px;color:var(--muted)}
+.ekit{font-size:10px;color:var(--amber);margin-top:2px;font-weight:600}
+.eleave{display:inline-flex;align-items:center;gap:3px;margin-top:4px;background:var(--green);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;width:fit-content}
+.eleave.urgent{background:var(--coral)}
+.eresult{font-size:11px;font-weight:700;margin-top:3px;padding:2px 8px;border-radius:10px;display:inline-block}
+.eresult.win{background:var(--green-light);color:var(--green)}
+.eresult.draw{background:var(--amber-light);color:var(--amber)}
+.eresult.loss{background:var(--coral-light);color:var(--coral)}
+.ebadge{font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 7px;border-radius:20px;text-transform:uppercase;flex-shrink:0;margin-top:2px}
+.bm{background:var(--amber-light);color:var(--amber)}
+.bt{background:var(--sky-light);color:var(--sky)}
+.bs{background:var(--green-light);color:var(--green)}
+.kdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+
+/* DATE GROUP HEADER */
+.dghdr{display:flex;align-items:center;gap:8px;margin:14px 0 6px}
+.dghdr span{font-family:var(--hf);font-size:13px;letter-spacing:1px;color:var(--muted);white-space:nowrap}
+.dghdr .clash-flag{font-size:9px;background:var(--coral-light);color:var(--coral);padding:2px 7px;border-radius:10px;font-weight:700}
+.dghdr .fatigue-flag{font-size:9px;background:var(--amber-light);color:var(--amber);padding:2px 7px;border-radius:10px;font-weight:700}
+.dghdr::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ADD FIXTURE MODAL */
+.modal-bg{position:fixed;inset:0;background:var(--overlay);z-index:500;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px 32px;width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;animation:slideUp .25s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 18px}
+.modal-title{font-family:var(--hf);font-size:22px;letter-spacing:1px;color:var(--text);margin-bottom:16px}
+.form-group{margin-bottom:12px}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--text);font-family:var(--bf);outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-primary{width:100%;background:var(--green);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:var(--bf);margin-top:6px;transition:background .2s}
+.btn-primary:hover{background:#15803d}
+.btn-secondary{background:var(--surface);color:var(--text-mid);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--bf);width:100%;margin-top:8px}
+
+/* EMPTY */
+.empty{text-align:center;padding:28px 20px;color:var(--muted);font-size:13px}
+.empty .ico{font-size:28px;margin-bottom:8px}
+
+/* INSTALL BANNER */
+.install-banner{background:var(--green-light);border:1px solid var(--green-mid);border-radius:var(--r);padding:11px 14px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text)}
+.install-banner .ib-icon{font-size:22px;flex-shrink:0}
+.install-banner .ib-dismiss{margin-left:auto;background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;padding:0 4px}
+.install-btn{background:var(--green);color:#fff;border:none;border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--bf);margin-top:4px;display:block}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--nav-bg);backdrop-filter:blur(14px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:200;box-shadow:0 -2px 10px rgba(0,0,0,.06)}
+.nb{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--muted);font-family:var(--bf);font-size:9px;cursor:pointer;padding:3px 12px;transition:color .2s;font-weight:600;letter-spacing:.3px}
+.nb.active{color:var(--green)}
+.nb svg{transition:transform .2s}
+.nb.active svg{transform:scale(1.1)}
+.panel{display:none}.panel.on{display:block}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero{animation:up .3s ease both}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <h1>SPORTS<em>HUB</em></h1>
+      <p>HEJA · SPOND · TEAMO</p>
+    </div>
+    <div class="hdr-right">
+      <div class="date-chip" id="dateChip"></div>
+      <button class="icon-btn" onclick="toggleDark(this)" id="darkBtn" title="Toggle dark mode">🌙</button>
+      <button class="icon-btn" onclick="openAddModal()" title="Add fixture">➕</button>
+    </div>
+  </div>
+
+  <!-- INSTALL BANNER -->
+  <div class="install-banner" id="installBanner" style="display:none">
+    <span class="ib-icon">📲</span>
+    <div>
+      <strong>Add to Home Screen</strong><br>
+      <span style="color:var(--muted)">Tap Share → Add to Home Screen</span>
+      <button class="install-btn" id="installBtn" style="display:none">Install App</button>
+    </div>
+    <button class="ib-dismiss" onclick="document.getElementById('installBanner').style.display='none'">×</button>
+  </div>
+
+  <!-- KID TABS -->
+  <div class="kid-tabs">
+    <button class="ktab active" id="tab-erin">⚽🏐 Erin</button>
+    <button class="ktab" id="tab-henry">⚽ Henry</button>
+    <button class="ktab" id="tab-both">📅 Both</button>
+  </div>
+
+  <!-- ══ ERIN PANEL ══ -->
+  <div class="panel on" id="panel-erin">
+    <div class="view-toggle">
+      <button class="vtbtn active" id="erin-vt-week" onclick="setView('erin','week',this)">WEEK</button>
+      <button class="vtbtn" id="erin-vt-month" onclick="setView('erin','month',this)">MONTH</button>
+      <span class="spacer"></span>
+      <button class="vtbtn" id="erin-vt-results" onclick="setView('erin','results',this)">RESULTS</button>
+    </div>
+    <div class="team-filters" id="erinFilters"></div>
+    <div id="erinCalView"></div>
+    <div class="buffer-row">
+      <div class="buffer-label">Buffer time <span>Added on top of travel</span></div>
+      <div class="buffer-btns">
+        <button class="bbtn" onclick="setBuffer(0,this)">None</button>
+        <button class="bbtn" onclick="setBuffer(10,this)">+10m</button>
+        <button class="bbtn active" onclick="setBuffer(15,this)">+15m</button>
+        <button class="bbtn" onclick="setBuffer(30,this)">+30m</button>
+      </div>
+    </div>
+    <div id="erinConflict"></div>
+    <div id="erinFatigue"></div>
+    <div id="erinHero"></div>
+    <div id="erinTravel"></div>
+    <div class="slbl" id="erinComingLbl" style="display:none">COMING UP</div>
+    <div id="erinList"></div>
+  </div>
+
+  <!-- ══ HENRY PANEL ══ -->
+  <div class="panel" id="panel-henry">
+    <div class="view-toggle">
+      <button class="vtbtn active" id="henry-vt-week" onclick="setView('henry','week',this)">WEEK</button>
+      <button class="vtbtn" id="henry-vt-month" onclick="setView('henry','month',this)">MONTH</button>
+      <span class="spacer"></span>
+      <button class="vtbtn" id="henry-vt-results" onclick="setView('henry','results',this)">RESULTS</button>
+    </div>
+    <div class="team-filters" id="henryFilters"></div>
+    <div id="henryCalView"></div>
+    <div class="buffer-row">
+      <div class="buffer-label">Buffer time <span>Added on top of travel</span></div>
+      <div class="buffer-btns">
+        <button class="bbtn" onclick="setBuffer(0,this)">None</button>
+        <button class="bbtn" onclick="setBuffer(10,this)">+10m</button>
+        <button class="bbtn active" onclick="setBuffer(15,this)">+15m</button>
+        <button class="bbtn" onclick="setBuffer(30,this)">+30m</button>
+      </div>
+    </div>
+    <div id="henryConflict"></div>
+    <div id="henryFatigue"></div>
+    <div id="henryHero"></div>
+    <div id="henryTravel"></div>
+    <div class="slbl" id="henryComingLbl" style="display:none">COMING UP</div>
+    <div id="henryList"></div>
+  </div>
+
+  <!-- ══ BOTH PANEL ══ -->
+  <div class="panel" id="panel-both">
+    <div class="slbl">NEXT 2 WEEKS — ALL EVENTS</div>
+    <div id="bothList"></div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="nb active" id="nb-erin">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a8 8 0 0116 0v1"/></svg>Erin
+  </button>
+  <button class="nb" id="nb-henry">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20v-1a8 8 0 0116 0v1"/></svg>Henry
+  </button>
+  <button class="nb" id="nb-both">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Both
+  </button>
+  <button class="nb" id="nb-add" onclick="openAddModal()">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Add
+  </button>
+</nav>
+
+<!-- ADD FIXTURE MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title">ADD FIXTURE</div>
+    <div class="form-group">
+      <label>Child</label>
+      <select id="f-kid">
+        <option value="erin">Erin</option>
+        <option value="henry">Henry</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Team</label>
+      <select id="f-team"></select>
+    </div>
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" id="f-title" placeholder="e.g. vs Windsor FC">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" id="f-time">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Type</label>
+        <select id="f-type">
+          <option value="match">Match</option>
+          <option value="training">Training</option>
+          <option value="social">Social</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Duration (mins)</label>
+        <input type="number" id="f-duration" value="90" min="15" max="300">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Venue / Postcode</label>
+      <input type="text" id="f-venue" placeholder="e.g. Ascot United FC, SL5 8LT">
+    </div>
+    <div class="form-group">
+      <label>Kit needed</label>
+      <input type="text" id="f-kit" placeholder="e.g. Home kit + boots">
+    </div>
+    <button class="btn-primary" onclick="saveFixture()">Save Fixture</button>
+    <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════════════════════════
+const HOME_POSTCODE = "SL6 4DU";
+
+const ERIN_TEAMS = [
+  { id:"berkshire", name:"Berkshire County",  sport:"Football", emoji:"⚽", col:"#c6f135", app:"SPOND" },
+  { id:"ascotu18",  name:"Ascot U18",          sport:"Football", emoji:"⚽", col:"#f5a623", app:"HEJA"  },
+  { id:"ascotdev",  name:"Ascot Dev",           sport:"Football", emoji:"⚽", col:"#5bc8f5", app:"HEJA"  },
+  { id:"ascot1st",  name:"Ascot 1st Team",      sport:"Football", emoji:"⚽", col:"#ff6b6b", app:"HEJA"  },
+  { id:"magnets",   name:"Maidenhead Magnets",  sport:"Netball",  emoji:"🏐", col:"#c084fc", app:"TEAMO" },
+];
+
+const HENRY_TEAMS = [
+  { id:"fab",      name:"FAB Academy",        sport:"Football", emoji:"⚽", col:"#f5a623", app:"HEJA" },
+  { id:"eagles",   name:"Maidenhead Eagles",   sport:"Football", emoji:"⚽", col:"#5bc8f5", app:"HEJA" },
+  { id:"athletic", name:"Maidenhead Athletic", sport:"Football", emoji:"⚽", col:"#ff6b6b", app:"HEJA" },
+];
+
+let ERIN_EVENTS = [
+  // BERKSHIRE COUNTY
+  { date:"2026-04-19", time:"13:00", title:"Berkshire Girls Training", detail:"Berkshire Girls U15/U16 · 1:00 PM", type:"training", venue:"", teamId:"berkshire", durationMins:90 },
+  // ASCOT U18
+  { date:"2026-03-28", time:"10:00", title:"Ascot United vs Fulham Women U18",        detail:"Home · Ascot United FC", type:"match", kit:"Ascot U18 home kit", venue:"Ascot United FC, Berkshire, SL5 8LT", teamId:"ascotu18", durationMins:90 },
+  { date:"2026-04-07", time:"12:15", title:"Ascot United vs Dorking Wanderers",       detail:"Away · Oakwood School 4G", type:"match", kit:"Ascot U18 away kit", venue:"Oakwood School, Dorking, RH4 2DP", teamId:"ascotu18", durationMins:90 },
+  { date:"2026-04-22", time:"10:00", title:"Ascot United vs Oxford United W U17/18",  detail:"Home · Ascot United FC", type:"match", kit:"Ascot U18 home kit", venue:"Ascot United FC, Berkshire, SL5 8LT", teamId:"ascotu18", durationMins:90 },
+  { date:"2026-04-28", time:"10:00", title:"Ascot United vs AFC Wimbledon",           detail:"Home · Ascot United FC", type:"match", kit:"Ascot U18 home kit", venue:"Ascot United FC, Berkshire, SL5 8LT", teamId:"ascotu18", durationMins:90 },
+  { date:"2026-05-02", time:"10:00", title:"Ascot United vs Wycombe Wanderers W U18", detail:"Home · Ascot United FC", type:"match", kit:"Ascot U18 home kit", venue:"Ascot United FC, Berkshire, SL5 8LT", teamId:"ascotu18", durationMins:90 },
+  // ASCOT DEV
+  { date:"2026-04-05", time:"14:00", title:"Dev vs Farnborough",         detail:"Home · Ascot United FC · 2:00 PM",     type:"match",    kit:"Ascot Dev kit",      venue:"Ascot United FC, Berkshire, SL5 8LT",      teamId:"ascotdev", durationMins:90 },
+  { date:"2026-04-08", time:"20:00", title:"Ascot Dev Training",         detail:"Ascot United FC · 8:00 PM",            type:"training",                             venue:"Ascot United FC, SL5 8LT",                 teamId:"ascotdev", durationMins:90 },
+  { date:"2026-04-15", time:"20:00", title:"Ascot Dev Training",         detail:"Ascot United FC · 8:00 PM",            type:"training",                             venue:"Ascot United FC, SL5 8LT",                 teamId:"ascotdev", durationMins:90 },
+  { date:"2026-04-22", time:"20:00", title:"Ascot Dev Training",         detail:"Ascot United FC · 8:00 PM",            type:"training",                             venue:"Ascot United FC, SL5 8LT",                 teamId:"ascotdev", durationMins:90 },
+  { date:"2026-04-26", time:"14:00", title:"Dev vs Denham Utd",          detail:"Away · Denham United Ladies FC · 2PM", type:"match",    kit:"Ascot Dev away kit", venue:"Denham United Ladies FC, Denham, UB9 5PG", teamId:"ascotdev", durationMins:90 },
+  { date:"2026-04-29", time:"20:00", title:"Ascot Dev Training",         detail:"Ascot United FC · 8:00 PM",            type:"training",                             venue:"Ascot United FC, SL5 8LT",                 teamId:"ascotdev", durationMins:90 },
+  { date:"2026-05-03", time:"14:00", title:"Dev vs Kidlington FC Women", detail:"Home · Ascot United FC · 2:00 PM",     type:"match",    kit:"Ascot Dev kit",      venue:"Ascot United FC, Berkshire, SL5 8LT",      teamId:"ascotdev", durationMins:90 },
+  { date:"2026-05-10", time:"14:00", title:"Dev vs Abingdon",            detail:"Away · Abingdon United FC · 2:00 PM",  type:"match",    kit:"Ascot Dev away kit", venue:"Abingdon United Football Club, OX14 1PD",  teamId:"ascotdev", durationMins:90 },
+  // MAGNETS NETBALL
+  { date:"2026-03-25", time:"18:30", title:"Magnets Training",    detail:"Braywick Leisure Centre · 6:30 PM",       type:"training", kit:"Magnets kit",       venue:"Braywick Leisure Centre, Maidenhead, SL6 1BN",           teamId:"magnets", durationMins:90 },
+  { date:"2026-03-29", time:"12:00", title:"Magnets vs Royals",   detail:"Away · Wellington College · Meet 11:30",  type:"match",    kit:"Magnets match kit", venue:"Wellington College Sports Centre, Crowthorne, RG45 7PU", teamId:"magnets", durationMins:60 },
+  { date:"2026-04-21", time:"20:30", title:"Magnets vs Avengers", detail:"Home · Braywick LC Court 2 · Meet 20:15", type:"match",    kit:"Magnets match kit", venue:"Braywick Leisure Centre, Maidenhead, SL6 1BN",           teamId:"magnets", durationMins:60 },
+  { date:"2026-04-28", time:"19:30", title:"Magnets vs ANTS",     detail:"Home · Braywick LC Court 1 · Meet 19:15", type:"match",    kit:"Magnets match kit", venue:"Braywick Leisure Centre, Maidenhead, SL6 1BN",           teamId:"magnets", durationMins:60 },
+];
+
+let HENRY_EVENTS = [
+  // FAB ACADEMY — every Tuesday, Bisham Abbey
+  { date:"2026-03-31", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-04-07", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-04-14", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-04-21", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-04-28", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-05-05", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-05-12", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-05-19", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-05-26", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-06-02", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-06-09", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-06-16", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-06-23", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  { date:"2026-06-30", time:"19:15", title:"FAB Academy Training", detail:"Bisham Abbey · 7:15 PM", type:"training", venue:"Bisham Abbey National Sports Centre, Marlow, SL7 1RR", teamId:"fab", durationMins:90 },
+  // MAIDENHEAD EAGLES
+  { date:"2026-04-07", time:"18:25", title:"Eagles Training",                    detail:"Oaken Grove Park · 6:25 PM", type:"training",                        venue:"Oaken Grove Park, Maidenhead, SL6 6QD",  teamId:"eagles", durationMins:75 },
+  { date:"2026-04-12", time:"10:00", title:"Eagles vs Maidenhead Whites",        detail:"Home · Cox Green",           type:"match",   kit:"Eagles home kit",  venue:"Cox Green, Maidenhead, SL6 3BN",          teamId:"eagles", durationMins:80 },
+  { date:"2026-04-14", time:"18:25", title:"Eagles Training",                    detail:"Oaken Grove Park · 6:25 PM", type:"training",                        venue:"Oaken Grove Park, Maidenhead, SL6 6QD",  teamId:"eagles", durationMins:75 },
+  { date:"2026-04-19", time:"10:00", title:"Eagles vs Bourne End Junior Sports", detail:"Home · Cox Green",           type:"match",   kit:"Eagles home kit",  venue:"Cox Green, Maidenhead, SL6 3BN",          teamId:"eagles", durationMins:80 },
+  { date:"2026-04-21", time:"18:25", title:"Eagles Training",                    detail:"Oaken Grove Park · 6:25 PM", type:"training",                        venue:"Oaken Grove Park, Maidenhead, SL6 6QD",  teamId:"eagles", durationMins:75 },
+  // MAIDENHEAD ATHLETIC — every Saturday
+  { date:"2026-03-28", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-04-04", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-04-11", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-04-18", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-04-25", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-05-02", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-05-09", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-05-16", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-05-23", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-05-30", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-06-06", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-06-13", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-06-20", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+  { date:"2026-06-27", time:"11:00", title:"Maidenhead Athletic Training", detail:"Maidenhead Athletic Club · 11:00 AM", type:"training", venue:"Maidenhead Athletic Club, Braywick Park, SL6 1BN", teamId:"athletic", durationMins:96 },
+];
+
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
+const DAY_NAMES   = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+const MONTH_NAMES = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+let bufferMins       = 15;
+let erinSelDate      = null;
+let henrySelDate     = null;
+let erinCalMonth     = new Date();
+let henryCalMonth    = new Date();
+let erinView         = 'week';   // week | month | results
+let henryView        = 'week';
+let activeErinTeams  = new Set(ERIN_TEAMS.map(t=>t.id));
+let activeHenryTeams = new Set(HENRY_TEAMS.map(t=>t.id));
+let travelCache      = {};
+let deferredInstall  = null;
+
+// ── HELPERS ──
+const dateStr = d => d.toISOString().split('T')[0];
+const todayStr = () => dateStr(new Date());
+const fmtDayMon = ds => { const d=new Date(ds+'T00:00:00'); return {day:d.getDate(),mon:MONTH_NAMES[d.getMonth()]}; };
+const parseTime = ts => { const[h,m]=ts.split(':').map(Number); return h*60+m; };
+const addMins = (ts,m) => { const t=parseTime(ts)+m; return `${String(Math.floor(t/60)%24).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`; };
+
+function eventsOverlap(a,b){
+  const as=parseTime(a.time), ae=as+(a.durationMins||90);
+  const bs=parseTime(b.time), be=bs+(b.durationMins||90);
+  return as<be && bs<ae;
+}
+
+function getClashes(events, activeSet){
+  const byDate={};
+  events.filter(e=>activeSet.has(e.teamId)).forEach(e=>{ (byDate[e.date]=byDate[e.date]||[]).push(e); });
+  const out={};
+  Object.entries(byDate).forEach(([date,evs])=>{
+    const pairs=[];
+    for(let i=0;i<evs.length;i++) for(let j=i+1;j<evs.length;j++)
+      if(eventsOverlap(evs[i],evs[j])) pairs.push([evs[i],evs[j]]);
+    if(pairs.length) out[date]=pairs;
+  });
+  return out;
+}
+
+// Back-to-back fatigue: events on consecutive days with late finish + early start
+function getFatigueWarnings(events, activeSet){
+  const byDate={};
+  events.filter(e=>activeSet.has(e.teamId)).forEach(e=>{ (byDate[e.date]=byDate[e.date]||[]).push(e); });
+  const warnings=[];
+  const dates=Object.keys(byDate).sort();
+  for(let i=0;i<dates.length-1;i++){
+    const d1=dates[i], d2=dates[i+1];
+    const diff=(new Date(d2)-new Date(d1))/(1000*60*60*24);
+    if(diff===1){
+      const lastFinish = Math.max(...byDate[d1].map(e=>parseTime(e.time)+(e.durationMins||90)));
+      const firstStart = Math.min(...byDate[d2].map(e=>parseTime(e.time)));
+      if(lastFinish >= 19*60 && firstStart <= 10*60)
+        warnings.push({d1,d2,lastFinish,firstStart});
+    }
+  }
+  return warnings;
+}
+
+async function canDoBackToBack(evA, evB){
+  const aEnd=parseTime(evA.time)+(evA.durationMins||90), bStart=parseTime(evB.time), gap=bStart-aEnd;
+  if(!evA.venue||!evB.venue||evA.venue===evB.venue) return {feasible:gap>=0,gap,travelMins:0};
+  const r=await getTravelMins(evA.venue,evB.venue);
+  if(!r) return {feasible:gap>=10,gap,travelMins:null};
+  return {feasible:gap>=r.mins+5,gap,travelMins:r.mins};
+}
+
+// ── TRAVEL ──
+async function getTravelMins(origin, dest){
+  const key=origin+'→'+dest;
+  if(travelCache[key]) return travelCache[key];
+  try{
+    const geo=async q=>{ const r=await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=json&limit=1`,{headers:{'Accept-Language':'en'}}); const d=await r.json(); if(!d.length) throw 0; return {lat:d[0].lat,lon:d[0].lon}; };
+    const o=await geo(origin), dst=await geo(dest);
+    const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${o.lon},${o.lat};${dst.lon},${dst.lat}?overview=false`);
+    const rd=await r.json(); if(rd.code!=='Ok') throw 0;
+    const result={mins:Math.ceil(rd.routes[0].duration/60),distKm:(rd.routes[0].distance/1000).toFixed(1),lat:dst.lat,lon:dst.lon};
+    travelCache[key]=result; return result;
+  }catch(e){ return null; }
+}
+
+function leaveBy(ds,ts,travelM,bufM){
+  const[h,m]=ts.split(':').map(Number);
+  const ev=new Date(ds+'T00:00:00'); ev.setHours(h,m,0,0);
+  const lv=new Date(ev-(travelM+bufM)*60000);
+  return {time:`${String(lv.getHours()).padStart(2,'0')}:${String(lv.getMinutes()).padStart(2,'0')}`,date:lv};
+}
+const isUrgent = d => { const x=d-Date.now(); return x>0&&x<3600000; };
+const isPast   = ds => ds < todayStr();
+
+// ── INIT ──
+function init(){
+  const n=new Date();
+  document.getElementById('dateChip').innerHTML=`${DAY_NAMES[n.getDay()]}<br>${n.getDate()} ${MONTH_NAMES[n.getMonth()]}`;
+
+  // Nav wiring
+  ['erin','henry','both'].forEach(id=>{
+    document.getElementById('tab-'+id).onclick  = ()=>showPanel(id);
+    document.getElementById('nb-'+id) && (document.getElementById('nb-'+id).onclick = ()=>showPanel(id));
+  });
+
+  // Dark mode restore
+  if(localStorage.getItem('darkMode')==='1') { document.body.classList.add('dark'); document.getElementById('darkBtn').textContent='☀️'; }
+
+  // PWA install
+  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredInstall=e; const b=document.getElementById('installBanner'); b.style.display='flex'; document.getElementById('installBtn').style.display='block'; document.getElementById('installBtn').onclick=()=>{ deferredInstall.prompt(); deferredInstall.userChoice.then(()=>{ b.style.display='none'; }); }; });
+
+  buildFilters('erin'); buildFilters('henry');
+  renderKid('erin');    renderKid('henry');
+  renderBoth();
+
+  // Update add form team options on kid change
+  document.getElementById('f-kid').onchange = updateFormTeams;
+  updateFormTeams();
+}
+
+// ── DARK MODE ──
+function toggleDark(btn){
+  const on = document.body.classList.toggle('dark');
+  btn.textContent = on ? '☀️' : '🌙';
+  document.getElementById('themeColor').content = on ? '#0f172a' : '#16a34a';
+  localStorage.setItem('darkMode', on?'1':'0');
+}
+
+// ── PANEL SWITCH ──
+function showPanel(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ktab,.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('on');
+  document.getElementById('tab-'+id) && document.getElementById('tab-'+id).classList.add('active');
+  document.getElementById('nb-'+id)  && document.getElementById('nb-'+id).classList.add('active');
+  if(id==='both') renderBoth();
+}
+
+// ── VIEW TOGGLE ──
+function setView(kid, view, btn){
+  if(kid==='erin') erinView=view; else henryView=view;
+  document.querySelectorAll(`[id^="${kid}-vt-"]`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderKid(kid);
+}
+
+// ── BUFFER ──
+function setBuffer(m,btn){
+  bufferMins=m;
+  document.querySelectorAll('.bbtn').forEach(b=>{
+    b.classList.toggle('active', b.textContent.trim()===(m===0?'None':'+'+m+'m'));
+  });
+  renderKid('erin'); renderKid('henry');
+}
+
+// ── TEAM FILTERS ──
+function buildFilters(kid){
+  const teams=kid==='erin'?ERIN_TEAMS:HENRY_TEAMS;
+  const active=kid==='erin'?activeErinTeams:activeHenryTeams;
+  const el=document.getElementById(kid+'Filters');
+  const allOn=active.size===teams.length;
+  el.innerHTML=[
+    `<button class="tfpill ${allOn?'active':''}" style="${allOn?'background:var(--green);border-color:var(--green)':''}" onclick="toggleTeam('${kid}','all')">All</button>`,
+    ...teams.map(t=>{ const on=active.has(t.id); return `<button class="tfpill ${on?'active':''}" style="${on?`background:${t.col};border-color:${t.col}`:`border-color:${t.col}55`}" onclick="toggleTeam('${kid}','${t.id}')"><span class="tfdot" style="background:${t.col}"></span>${t.name}</button>`; })
+  ].join('');
+}
+function toggleTeam(kid,id){
+  const teams=kid==='erin'?ERIN_TEAMS:HENRY_TEAMS, active=kid==='erin'?activeErinTeams:activeHenryTeams;
+  if(id==='all'){ active.size===teams.length?active.clear():teams.forEach(t=>active.add(t.id)); }
+  else { active.has(id)?active.delete(id):active.add(id); }
+  buildFilters(kid); renderKid(kid);
+}
+
+// ── WEEK STRIP ──
+function buildWeekStrip(kid){
+  const events=kid==='erin'?ERIN_EVENTS:HENRY_EVENTS;
+  const active=kid==='erin'?activeErinTeams:activeHenryTeams;
+  const teams=kid==='erin'?ERIN_TEAMS:HENRY_TEAMS;
+  const selDate=kid==='erin'?erinSelDate:henrySelDate;
+  const clashes=getClashes(events,active);
+  const today=new Date(); let html='';
+  for(let i=0;i<14;i++){
+    const d=new Date(today); d.setDate(d.getDate()+i);
+    const ds=dateStr(d);
+    const evs=events.filter(e=>e.date===ds&&active.has(e.teamId));
+    const dots=evs.map(e=>{ const t=teams.find(t=>t.id===e.teamId); return `<span class="dot" style="background:${t?t.col:'#ccc'}"></span>`; }).join('');
+    html+=`<div class="dcell ${i===0?'today':''} ${ds===selDate?'sel':''} ${clashes[ds]?'hasclash':''}" onclick="selectDay('${kid}','${ds}')">
+      <span class="dn">${DAY_NAMES[d.getDay()]}</span><span class="dd">${d.getDate()}</span>
+      <span class="dots">${dots}${clashes[ds]?'<span class="dot" style="background:var(--coral)"></span>':''}</span>
+    </div>`;
+  }
+  return `<div class="wstrip">${html}</div>`;
+}
+function selectDay(kid,ds){
+  if(kid==='erin') erinSelDate=erinSelDate===ds?null:ds;
+  else             henrySelDate=henrySelDate===ds?null:ds;
+  renderKid(kid);
+}
+
+// ── MONTH CALENDAR ──
+function buildMonthCal(kid){
+  const events=kid==='erin'?ERIN_EVENTS:HENRY_EVENTS;
+  const active=kid==='erin'?activeErinTeams:activeHenryTeams;
+  const teams=kid==='erin'?ERIN_TEAMS:HENRY_TEAMS;
+  const selDate=kid==='erin'?erinSelDate:henrySelDate;
+  const calMonth=kid==='erin'?erinCalMonth:henryCalMonth;
+  const clashes=getClashes(events,active);
+  const y=calMonth.getFullYear(), m=calMonth.getMonth();
+  const firstDay=new Date(y,m,1).getDay();
+  const daysInMonth=new Date(y,m+1,0).getDate();
+  const todayS=todayStr();
+
+  let grid='<div class="mcal-grid">';
+  ['S','M','T','W','T','F','S'].forEach(d=>{ grid+=`<div class="mcal-dh">${d}</div>`; });
+  for(let i=0;i<firstDay;i++) grid+=`<div class="mcal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const evs=events.filter(e=>e.date===ds&&active.has(e.teamId));
+    const dots=evs.map(e=>{ const t=teams.find(t=>t.id===e.teamId); return `<span class="dot" style="background:${t?t.col:'#ccc'}"></span>`; }).join('');
+    const cls=[ds===todayS?'today':'', ds===selDate?'sel':'', clashes[ds]?'hasclash':'', isPast(ds)?'other':''].filter(Boolean).join(' ');
+    grid+=`<div class="mcal-day ${cls}" onclick="selectDay('${kid}','${ds}')">
+      <div class="mcal-dn">${d}</div>
+      <div class="mcal-dots">${dots}</div>
+    </div>`;
+  }
+  grid+='</div>';
+
+  return `<div class="month-cal">
+    <div class="mcal-nav">
+      <button onclick="changeMonth('${kid}',-1)">‹</button>
+      <span class="mcal-title">${MONTH_NAMES[m]} ${y}</span>
+      <button onclick="changeMonth('${kid}',1)">›</button>
+    </div>
+    ${grid}
+  </div>`;
+}
+function changeMonth(kid, dir){
+  const cm=kid==='erin'?erinCalMonth:henryCalMonth;
+  cm.setMonth(cm.getMonth()+dir);
+  renderKid(kid);
+}
+
+// ── MAIN RENDER ──
+async function renderKid(kid){
+  const events=kid==='erin'?ERIN_EVENTS:HENRY_EVENTS;
+  const teams=kid==='erin'?ERIN_TEAMS:HENRY_TEAMS;
+  const active=kid==='erin'?activeErinTeams:activeHenryTeams;
+  const selDate=kid==='erin'?erinSelDate:henrySelDate;
+  const view=kid==='erin'?erinView:henryView;
+  const today=todayStr();
+  const clashes=getClashes(events,active);
+  const fatigue=getFatigueWarnings(events,active);
+
+  // Calendar view
+  const calEl=document.getElementById(kid+'CalView');
+  if(view==='week')        calEl.innerHTML=buildWeekStrip(kid);
+  else if(view==='month')  calEl.innerHTML=buildMonthCal(kid);
+  else                     calEl.innerHTML='';
+
+  // Sort all events
+  const sorted=[...events].filter(e=>active.has(e.teamId))
+    .sort((a,b)=>a.date.localeCompare(b.date)||parseTime(a.time)-parseTime(b.time));
+
+  // RESULTS VIEW
+  if(view==='results'){
+    const past=sorted.filter(e=>e.date<today&&e.type==='match').reverse();
+    const heroEl=document.getElementById(kid+'Hero');
+    const travelEl=document.getElementById(kid+'Travel');
+    heroEl.innerHTML=''; travelEl.innerHTML='';
+    document.getElementById(kid+'Conflict').innerHTML='';
+    document.getElementById(kid+'Fatigue').innerHTML='';
+    document.getElementById(kid+'ComingLbl').style.display='none';
+    const list=document.getElementById(kid+'List');
+    if(!past.length){ list.innerHTML='<div class="empty"><div class="ico">🏆</div>No past match results yet</div>'; return; }
+    list.innerHTML=`<div class="slbl">PAST MATCHES</div>`+past.map(e=>{
+      const team=teams.find(t=>t.id===e.teamId);
+      const dm=fmtDayMon(e.date);
+      const resultHTML=e.result?`<span class="eresult ${e.result.toLowerCase()}">${e.result} ${e.score||''}</span>`:`<span style="font-size:10px;color:var(--muted);margin-top:3px;display:block">No result recorded</span>`;
+      return `<div class="erow past">
+        <div class="ebox past-box"><div class="d">${dm.day}</div><div class="m">${dm.mon}</div></div>
+        <div class="ebody">
+          <div class="eteam" style="color:${team?team.col:'var(--muted)'}">${team?team.name:''}</div>
+          <div class="ename">${e.title}</div>
+          <div class="edetail">${e.detail}</div>
+          ${resultHTML}
+        </div>
+        <span class="ebadge bm">match</span>
+      </div>`;
+    }).join('');
+    return;
+  }
+
+  // Upcoming events
+  const evs=sorted.filter(e=>selDate?e.date===selDate:e.date>=today);
+
+  // Conflict banner
+  const focusDate=selDate||(evs[0]&&evs[0].date);
+  const conflictEl=document.getElementById(kid+'Conflict');
+  conflictEl.innerHTML = focusDate&&clashes[focusDate] ? await buildConflictHTML(clashes[focusDate],teams) : '';
+
+  // Fatigue banner
+  const fatigueEl=document.getElementById(kid+'Fatigue');
+  const upcomingFatigue=fatigue.filter(f=>f.d1>=today).slice(0,2);
+  fatigueEl.innerHTML=upcomingFatigue.map(f=>{
+    const d1=new Date(f.d1+'T00:00:00'), d2=new Date(f.d2+'T00:00:00');
+    return `<div class="fatigue-banner"><span class="fi">😴</span><div><strong>Back-to-back days</strong> — late finish ${DAY_NAMES[d1.getDay()]} ${d1.getDate()} ${MONTH_NAMES[d1.getMonth()]} then early start ${DAY_NAMES[d2.getDay()]} ${d2.getDate()} ${MONTH_NAMES[d2.getMonth()]}. Might be a tough one!</div></div>`;
+  }).join('');
+
+  // Hero
+  const heroEl=document.getElementById(kid+'Hero');
+  const next=evs[0];
+  if(next){
+    const team=teams.find(t=>t.id===next.teamId);
+    const dm=fmtDayMon(next.date);
+    const endT=addMins(next.time,next.durationMins||90);
+    const shareBtn=`<button onclick="shareFixture('${next.title.replace(/'/g,"\\'")}','${next.detail}','${next.date}','${next.time}')" style="background:rgba(255,255,255,.15);border:none;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:600;color:#fff;cursor:pointer;font-family:var(--bf);margin-top:8px">📤 Share</button>`;
+    heroEl.innerHTML=`<div class="hero">
+      <div class="hlbl" style="color:rgba(255,255,255,.6)">${selDate?'SELECTED DAY':'NEXT UP'} — ${kid.toUpperCase()}</div>
+      <div class="htitle">${next.title}</div>
+      <div class="hsub">${next.detail}</div>
+      <div class="htags">
+        <span class="tag">${dm.day} ${dm.mon}</span>
+        <span class="tag" style="background:${team?team.col+'44':'rgba(255,255,255,.15)'};color:#fff">● ${team?team.name:''}</span>
+        <span class="tag ${next.type==='match'?'ta':'ts'}">${next.type}</span>
+        <span class="tag tm">${next.time}–${endT}</span>
+        ${next.kit?`<span class="tag ta">⚙ ${next.kit}</span>`:''}
+      </div>
+      ${shareBtn}
+    </div>`;
+    renderLeaveCard(next, kid+'Travel');
+  } else {
+    heroEl.innerHTML=`<div class="empty"><div class="ico">📅</div>${selDate?'Nothing on this day for selected teams':'No upcoming events — enjoy the break!'}</div>`;
+    document.getElementById(kid+'Travel').innerHTML='';
+  }
+
+  // List
+  const rest=evs.slice(1);
+  const lbl=document.getElementById(kid+'ComingLbl');
+  const list=document.getElementById(kid+'List');
+  if(!rest.length){ lbl.style.display='none'; list.innerHTML=''; return; }
+  lbl.style.display='flex';
+
+  // Pre-fetch travel for visible events
+  rest.filter(e=>e.venue).forEach(e=>getTravelMins(HOME_POSTCODE,e.venue));
+
+  list.innerHTML=rest.map(e=>{
+    const team=teams.find(t=>t.id===e.teamId);
+    const dm=fmtDayMon(e.date);
+    const endT=addMins(e.time,e.durationMins||90);
+    const clash=clashes[e.date]&&clashes[e.date].some(p=>p.includes(e));
+    const ck=e.venue+HOME_POSTCODE;
+    const cached=travelCache[ck];
+    let leaveHTML='';
+    if(cached&&e.venue){
+      const lv=leaveBy(e.date,e.time,cached.mins,bufferMins);
+      leaveHTML=`<div class="eleave ${isUrgent(lv.date)?'urgent':''}">🚗 Leave by ${lv.time}</div>`;
+    }
+    const bc=e.type==='match'?'bm':e.type==='training'?'bt':'bs';
+    return `<div class="erow ${clash?'has-conflict':''}">
+      ${clash?'<span class="clash-dot"></span>':''}
+      <div class="ebox"><div class="d">${dm.day}</div><div class="m">${dm.mon}</div></div>
+      <div class="ebody">
+        <div class="eteam" style="color:${team?team.col:'var(--muted)'}">${team?team.name:''}</div>
+        <div class="ename">${e.title}</div>
+        <div class="edetail">${e.detail} · ${e.time}–${endT}</div>
+        ${e.kit?`<div class="ekit">⚙ ${e.kit}</div>`:''}${leaveHTML}
+      </div>
+      <span class="ebadge ${bc}">${e.type}</span>
+    </div>`;
+  }).join('');
+
+  // Re-render list after travel fetched (cached now)
+  setTimeout(()=>renderListLeave(kid, rest, teams, clashes, lbl, list), 2500);
+}
+
+function renderListLeave(kid,rest,teams,clashes,lbl,list){
+  const events=kid==='erin'?ERIN_EVENTS:HENRY_EVENTS;
+  const active=kid==='erin'?activeErinTeams:activeHenryTeams;
+  const today=todayStr();
+  const selDate=kid==='erin'?erinSelDate:henrySelDate;
+  const sorted=[...events].filter(e=>active.has(e.teamId)).sort((a,b)=>a.date.localeCompare(b.date)||parseTime(a.time)-parseTime(b.time));
+  const evs=sorted.filter(e=>selDate?e.date===selDate:e.date>=today);
+  const r=evs.slice(1);
+  if(!r.length) return;
+  list.innerHTML=r.map(e=>{
+    const team=teams.find(t=>t.id===e.teamId);
+    const dm=fmtDayMon(e.date);
+    const endT=addMins(e.time,e.durationMins||90);
+    const clash=clashes[e.date]&&clashes[e.date].some(p=>p.includes(e));
+    const ck=e.venue+HOME_POSTCODE;
+    const cached=travelCache[ck];
+    let leaveHTML='';
+    if(cached&&e.venue){
+      const lv=leaveBy(e.date,e.time,cached.mins,bufferMins);
+      leaveHTML=`<div class="eleave ${isUrgent(lv.date)?'urgent':''}">🚗 Leave by ${lv.time}</div>`;
+    }
+    const bc=e.type==='match'?'bm':e.type==='training'?'bt':'bs';
+    return `<div class="erow ${clash?'has-conflict':''}">
+      ${clash?'<span class="clash-dot"></span>':''}
+      <div class="ebox"><div class="d">${dm.day}</div><div class="m">${dm.mon}</div></div>
+      <div class="ebody">
+        <div class="eteam" style="color:${team?team.col:'var(--muted)'}">${team?team.name:''}</div>
+        <div class="ename">${e.title}</div>
+        <div class="edetail">${e.detail} · ${e.time}–${endT}</div>
+        ${e.kit?`<div class="ekit">⚙ ${e.kit}</div>`:''}${leaveHTML}
+      </div>
+      <span class="ebadge ${bc}">${e.type}</span>
+    </div>`;
+  }).join('');
+}
+
+// ── CONFLICT BANNER ──
+async function buildConflictHTML(pairs,teams){
+  let html=`<div class="conflict-banner"><div class="cb-title">⚠️ CLASH${pairs.length>1?'ES':''} DETECTED</div><div class="cb-events">`;
+  for(const[evA,evB] of pairs){
+    const tA=teams.find(t=>t.id===evA.teamId), tB=teams.find(t=>t.id===evB.teamId);
+    const endA=addMins(evA.time,evA.durationMins||90), endB=addMins(evB.time,evB.durationMins||90);
+    const[first,second,tF,tS,endF]=parseTime(evA.time)<=parseTime(evB.time)?[evA,evB,tA,tB,endA]:[evB,evA,tB,tA,endB];
+    const f=await canDoBackToBack(first,second);
+    const verdict=f.feasible
+      ? `<div class="cb-verdict" style="color:var(--green)">✅ Do <strong>${tF.name}</strong> first — finishes ${endF}, then ${f.travelMins?f.travelMins+'m drive to ':''}${tS.name}</div>`
+      : `<div class="cb-verdict" style="color:var(--coral)">❌ Can't do both${f.travelMins?` — ${f.travelMins}m drive needed, only ${f.gap}m gap`:''} — choose one</div>`;
+    html+=`
+      <div class="cb-event">
+        <div class="cb-event-top"><span class="cb-team-dot" style="background:${tA.col}"></span><span class="cb-event-name">${tA.name}</span></div>
+        <div class="cb-event-detail">${evA.title} · ${evA.time}–${endA}</div>
+        <div class="cb-meta"><span class="cb-chip" style="background:${tA.col}22;color:${tA.col}">${evA.type}</span>${evA.venue?`<span class="cb-chip feasible">📍 ${evA.venue.split(',')[0]}</span>`:'<span class="cb-chip feasible">📍 Venue TBC</span>'}</div>
+      </div>
+      <div style="text-align:center;font-size:14px;color:var(--muted);padding:2px 0">⚡ vs ⚡</div>
+      <div class="cb-event">
+        <div class="cb-event-top"><span class="cb-team-dot" style="background:${tB.col}"></span><span class="cb-event-name">${tB.name}</span></div>
+        <div class="cb-event-detail">${evB.title} · ${evB.time}–${endB}</div>
+        <div class="cb-meta"><span class="cb-chip" style="background:${tB.col}22;color:${tB.col}">${evB.type}</span>${evB.venue?`<span class="cb-chip feasible">📍 ${evB.venue.split(',')[0]}</span>`:'<span class="cb-chip feasible">📍 Venue TBC</span>'}</div>
+      </div>
+      ${verdict}`;
+  }
+  return html+'</div></div>';
+}
+
+// ── LEAVE CARD ──
+async function renderLeaveCard(event, elId){
+  const tEl=document.getElementById(elId);
+  if(!event.venue){
+    tEl.innerHTML=`<div class="leave-card no-venue"><div class="leave-top"><span class="leave-icon">📍</span><div><div class="leave-label">VENUE</div><div style="font-size:12px;color:var(--muted);margin-top:2px">No venue set yet</div></div></div></div>`;
+    return;
+  }
+  tEl.innerHTML=`<div class="leave-card"><div class="leave-top"><span class="leave-icon">🚗</span><div><div class="leave-label">CALCULATING LEAVE TIME</div><div style="font-size:11px;color:var(--muted);margin-top:1px;display:flex;align-items:center;gap:5px"><span class="spin">⏳</span> Getting route from ${HOME_POSTCODE}…</div></div></div></div>`;
+  const result=await getTravelMins(HOME_POSTCODE,event.venue);
+  if(!result){
+    const url=`https://www.google.com/maps/dir/${encodeURIComponent(HOME_POSTCODE)}/${encodeURIComponent(event.venue)}`;
+    tEl.innerHTML=`<div class="leave-card"><div class="leave-top"><span class="leave-icon">🚗</span><div><div class="leave-label">TRAVEL TO VENUE</div><div style="font-size:11px;color:var(--muted);margin-top:2px">${event.venue}</div></div></div><div style="font-size:11px;color:var(--muted);font-style:italic;margin-bottom:8px">Couldn't auto-calculate — tap Maps</div><a class="leave-maps" href="${url}" target="_blank">📍 Open in Google Maps</a></div>`;
+    return;
+  }
+  const{mins,distKm,lat,lon}=result;
+  const lv=leaveBy(event.date,event.time,mins,bufferMins);
+  const urgent=isUrgent(lv.date);
+  const url=`https://www.google.com/maps/dir/${encodeURIComponent(HOME_POSTCODE)}/${lat},${lon}`;
+  const buf=bufferMins>0?` + ${bufferMins}m buffer`:'';
+  tEl.innerHTML=`<div class="leave-card ${urgent?'urgent':''}">
+    <div class="leave-top"><span class="leave-icon">${urgent?'🚨':'🚗'}</span>
+      <div><div class="leave-label">${urgent?'LEAVE NOW!':'LEAVE BY'}</div><div style="font-size:10px;color:var(--muted);margin-top:1px">From ${HOME_POSTCODE} · ${distKm}km away</div></div>
+    </div>
+    <div class="leave-row">
+      <div class="leave-time-big ${urgent?'urgent':''}">${lv.time}</div>
+      <div class="leave-detail"><div class="drive">${mins+bufferMins}m</div><div class="drive-lbl">DRIVE${buf}</div></div>
+    </div>
+    <a class="leave-maps ${urgent?'urgent':''}" href="${url}" target="_blank">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Open Google Maps for live traffic
+    </a>
+    <div class="leave-note">To arrive for ${event.time} · tap for live traffic updates</div>
+  </div>`;
+}
+
+// ── SHARE ──
+function shareFixture(title, detail, date, time){
+  const d=new Date(date+'T00:00:00');
+  const text=`🏆 ${title}\n📅 ${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} at ${time}\n📍 ${detail}`;
+  if(navigator.share){ navigator.share({title:'Sports Hub', text}); }
+  else { navigator.clipboard.writeText(text).then(()=>alert('Fixture copied to clipboard!')); }
+}
+
+// ── BOTH KIDS ──
+function renderBoth(){
+  const today=todayStr();
+  const cutoff=new Date(); cutoff.setDate(cutoff.getDate()+14);
+  const co=dateStr(cutoff);
+  const erinAll=ERIN_EVENTS.filter(e=>e.date>=today&&e.date<=co).map(e=>{ const t=ERIN_TEAMS.find(t=>t.id===e.teamId); return {...e,kidName:'Erin',kcol:t?t.col:'#c6f135',teamLabel:t?t.name:''}; });
+  const henryAll=HENRY_EVENTS.filter(e=>e.date>=today&&e.date<=co).map(e=>{ const t=HENRY_TEAMS.find(t=>t.id===e.teamId); return {...e,kidName:'Henry',kcol:t?t.col:'#5bc8f5',teamLabel:t?t.name:''}; });
+  const all=[...erinAll,...henryAll].sort((a,b)=>a.date.localeCompare(b.date)||parseTime(a.time)-parseTime(b.time));
+  const el=document.getElementById('bothList');
+  if(!all.length){ el.innerHTML='<div class="empty"><div class="ico">🎉</div>Nothing in the next 2 weeks</div>'; return; }
+  const byDate={};
+  all.forEach(e=>{ (byDate[e.date]=byDate[e.date]||[]).push(e); });
+  const eClashes=getClashes(ERIN_EVENTS,activeErinTeams);
+  const hClashes=getClashes(HENRY_EVENTS,activeHenryTeams);
+  const eFatigue=getFatigueWarnings(ERIN_EVENTS,activeErinTeams).map(f=>f.d1);
+  const hFatigue=getFatigueWarnings(HENRY_EVENTS,activeHenryTeams).map(f=>f.d1);
+  el.innerHTML=Object.entries(byDate).map(([ds,evs])=>{
+    const d=new Date(ds+'T00:00:00');
+    const flags=(eClashes[ds]?'<span class="clash-flag">⚠ ERIN</span>':'')+(hClashes[ds]?'<span class="clash-flag">⚠ HENRY</span>':'')+(eFatigue.includes(ds)?'<span class="fatigue-flag">😴 ERIN</span>':'')+(hFatigue.includes(ds)?'<span class="fatigue-flag">😴 HENRY</span>':'');
+    const hdr=`<div class="dghdr"><span>${DAY_NAMES[d.getDay()]} ${d.getDate()} ${MONTH_NAMES[d.getMonth()]}</span>${flags}</div>`;
+    const rows=evs.map(e=>{ const endT=addMins(e.time,e.durationMins||80); const bc=e.type==='match'?'bm':'bt';
+      return `<div class="erow"><div class="kdot" style="background:${e.kcol}"></div><div class="ebody"><div class="eteam" style="color:${e.kcol}">${e.kidName}${e.teamLabel?' · '+e.teamLabel:''}</div><div class="ename">${e.title}</div><div class="edetail">${e.detail} · ${e.time}–${endT}</div>${e.kit?`<div class="ekit">⚙ ${e.kit}</div>`:''}</div><span class="ebadge ${bc}">${e.type}</span></div>`;
+    }).join('');
+    return hdr+rows;
+  }).join('');
+}
+
+// ── ADD FIXTURE MODAL ──
+function updateFormTeams(){
+  const kid=document.getElementById('f-kid').value;
+  const teams=kid==='erin'?ERIN_TEAMS:HENRY_TEAMS;
+  document.getElementById('f-team').innerHTML=teams.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+}
+function openAddModal(){ document.getElementById('modalBg').classList.add('open'); }
+function closeModal(){ document.getElementById('modalBg').classList.remove('open'); }
+function closeModalOnBg(e){ if(e.target===document.getElementById('modalBg')) closeModal(); }
+function saveFixture(){
+  const kid=document.getElementById('f-kid').value;
+  const e={
+    date:document.getElementById('f-date').value,
+    time:document.getElementById('f-time').value,
+    title:document.getElementById('f-title').value,
+    detail:document.getElementById('f-venue').value||'',
+    type:document.getElementById('f-type').value,
+    kit:document.getElementById('f-kit').value||undefined,
+    venue:document.getElementById('f-venue').value||'',
+    teamId:document.getElementById('f-team').value,
+    durationMins:parseInt(document.getElementById('f-duration').value)||90,
+  };
+  if(!e.date||!e.time||!e.title){ alert('Please fill in date, time and title'); return; }
+  if(kid==='erin') ERIN_EVENTS.push(e); else HENRY_EVENTS.push(e);
+  closeModal();
+  showPanel(kid);
+  renderKid(kid);
+  renderBoth();
+  // Reset form
+  ['f-title','f-venue','f-kit'].forEach(id=>document.getElementById(id).value='');
+}
+
+init();
+</script>
+</body>
+</html>
